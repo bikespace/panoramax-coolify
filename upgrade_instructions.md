@@ -24,6 +24,19 @@ How to move an existing instance to a newer release of this repo. The general pr
 - `backup-now.sh` completes, and after the next scheduled run the `backup` container reports healthy.
 
 
+## 2.17.0 → 2.17.1
+
+Upstream changes: [2.17.1 in the Panoramax changelog](https://gitlab.com/panoramax/server/api/-/blob/main/CHANGELOG.md). This release is mostly a security refresh of the images this repo builds. No database steps are needed. Follow the [general procedure](#general-procedure) and set `GEOVISIO_IMAGE_TAG=2.17.1`. Nothing else needs to change in Coolify.
+
+**Keycloak 26.7.2 → 26.8.2.** As in the previous upgrade, `keycloak-import` applies Keycloak's schema migrations on the first start, and `auth` starts after it. `auth` now also runs with `JAVA_OPTS_APPEND=-XX:-UseBASE64Intrinsics`, upstream's mitigation for [CVE-2026-114938 (java4shell)](https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938). It is set in `docker-compose.yml`, so there's nothing to do.
+
+**nginx 1.30.6 → 1.30.8-alpine.** The reverse proxy moves to the much smaller Alpine variant of the same stable branch, as upstream did. `nginx.conf` is unchanged.
+
+**PostGIS image rebuilt with current Debian security updates.** Same `16-3.7` tag and the same Debian release, so there's no collation change and no reindex.
+
+**Backup container on Alpine 3.25.** rclone, restic and supercronic now come from Alpine packages (restic 0.19.1 → 0.20.0). Alpine 3.25 no longer packages the PostgreSQL 16 client, so the container now has the PostgreSQL 17 client tools. `pg_dump` 17 backs up a PostgreSQL 16 server normally. The only visible difference is one ignorable error when restoring (see [`backup_and_restore_instructions.md`](./backup_and_restore_instructions.md) §6). The restic repository format is unchanged, so existing snapshots restore as before.
+
+
 ## 2.15.x → 2.17.0
 
 Upstream changes: [2.16.0, 2.16.1 and 2.17.0 in the Panoramax changelog](https://gitlab.com/panoramax/server/api/-/blob/main/CHANGELOG.md). Upstream recommends going through each minor version on large instances, because the 2.17.0 migrations can take a while. Jumping straight from 2.15 to 2.17 works, but may mean a longer migration window while the application is stopped.

@@ -37,7 +37,7 @@ Related upstream bugs for the three behaviours above: [coollabsio/coolify#8851](
 
 ## Upstream behaviours to know
 
-**Upstream renamed only one of the `*_DERIVATES_*` variables, and the API doesn't read the new spelling yet.** 2.16.1 renamed `FS_DERIVATES_URL` to `FS_DERIVATIVES_URL`. As of 2.17.0, though, `geovisio/config_app.py` copies only the *old* name from the environment into the app config, so a container given only `FS_DERIVATIVES_URL` fails to start. `API_DERIVATES_PICTURES_PUBLIC_URL` and `PICTURE_PROCESS_DERIVATES_STRATEGY` were never renamed, and a misspelled copy is silently ignored. `docker-compose.yml` therefore maps the corrected Coolify-facing names onto the spellings the API reads (see [`changes_from_upstream.md`](./changes_from_upstream.md#s3-object-storage)). When syncing a new upstream release, check `confFromEnv` in `config_app.py` before assuming a renamed variable is actually read.
+**Upstream renamed only one of the `*_DERIVATES_*` variables, and the API doesn't read the new spelling yet.** 2.16.1 renamed `FS_DERIVATES_URL` to `FS_DERIVATIVES_URL`. As of 2.17.1, though, `geovisio/config_app.py` copies only the *old* name from the environment into the app config, so a container given only `FS_DERIVATIVES_URL` fails to start. `API_DERIVATES_PICTURES_PUBLIC_URL` and `PICTURE_PROCESS_DERIVATES_STRATEGY` were never renamed, and a misspelled copy is silently ignored. `docker-compose.yml` therefore maps the corrected Coolify-facing names onto the spellings the API reads (see [`changes_from_upstream.md`](./changes_from_upstream.md#s3-object-storage)). When syncing a new upstream release, check `confFromEnv` in `config_app.py` before assuming a renamed variable is actually read.
 
 
 ## Validating docker-compose.yml locally
