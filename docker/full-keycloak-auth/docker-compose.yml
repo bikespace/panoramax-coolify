@@ -28,7 +28,7 @@ x-base-geovisio-env: &geovisio-default-env
   FS_TMP_URL: ${FS_TMP_URL:?}
   FS_PERMANENT_URL: ${FS_PERMANENT_URL:?}
   # Upstream (2.16.1) renamed FS_DERIVATES_URL to FS_DERIVATIVES_URL, but API
-  # 2.17.0 still reads only the old spelling from the environment. Pass both,
+  # 2.17.1 still reads only the old spelling from the environment. Pass both,
   # so this keeps working once upstream reads the new one. See
   # changes_from_upstream.md (S3 storage).
   FS_DERIVATES_URL: ${FS_DERIVATIVES_URL:?}
@@ -117,6 +117,11 @@ services:
       # tell keycloak that it will be /oauth prefix by nginx
       KC_HOSTNAME_PATH: /oauth
       # KEYCLOAK_TEMPLATES_DIR: ./themes/ # you can load theme if you want
+
+      # Mitigation for CVE-2026-114938 (java4shell), ported from upstream:
+      # https://www.keycloak.org/2026/11/java4shell-vulnerability-cve-2026-114938
+      # Can be removed once the official Keycloak image ships a patched JDK.
+      JAVA_OPTS_APPEND: "-XX:-UseBASE64Intrinsics"
     depends_on:
       db:
         condition: service_healthy

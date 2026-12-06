@@ -1,3 +1,6 @@
-FROM nginx:1.30.6
+FROM nginx:1.30.8-alpine
+# The nginx image is not rebuilt as often as its Alpine base gets security
+# fixes, so pick up any pending package updates at build time.
+RUN apk upgrade --no-cache
 COPY nginx.conf /etc/nginx/nginx.conf
 COPY robots.txt /etc/nginx/robots.txt

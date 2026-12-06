@@ -244,6 +244,8 @@ Restore the `geovisio` database, which includes the data for the api and for key
 pg_restore -v -h db -U gvs -d geovisio --clean --if-exists /tmp/restore/backups/pg/geovisio.dump
 ```
 
+Ignore one error near the start, `unrecognized configuration parameter "transaction_timeout"`, and the closing `errors ignored on restore: 1` it causes. The `backup` container ships the PostgreSQL 17 client tools, while the database runs PostgreSQL 16. `pg_restore` 17 sets a parameter that 16 doesn't have, skips it and restores everything else. For the same reason, don't add `--exit-on-error`: that would stop the restore at this harmless line.
+
 If Keycloak ever uses its own database instead — see the schema check in §2 — restore it the same way: 
 
 ```bash
