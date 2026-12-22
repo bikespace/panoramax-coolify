@@ -1,0 +1,5 @@
+ARG WEBSITE_IMAGE_TAG=latest
+FROM panoramax/website:${WEBSITE_IMAGE_TAG}
+# The upstream image is not rebuilt as often as its Alpine base gets security
+# fixes, so pick up any pending package updates at build time.
+RUN apk upgrade --no-cache

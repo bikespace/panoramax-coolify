@@ -5,8 +5,9 @@
 # permissively — a new directory or secret lands in the build context and
 # nothing complains.
 #
-# This context is shared by Dockerfile.keycloak, Dockerfile.nginx and
-# Dockerfile.postgres, so the list below is the union of all three. The
+# This context is shared by Dockerfile.keycloak, Dockerfile.nginx,
+# Dockerfile.postgres, Dockerfile.api and Dockerfile.website, so the list below
+# is the union of their COPY sources (the last two COPY nothing). The
 # Dockerfile being built is read separately and does not need admitting.
 
 *

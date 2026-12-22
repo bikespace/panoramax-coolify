@@ -3,7 +3,7 @@
 Deployment files for running [Panoramax](https://panoramax.fr) on [Coolify](https://coolify.io), based on the [`docker/full-keycloak-auth`](https://gitlab.com/panoramax/server/api/-/tree/main/docker/full-keycloak-auth) example from the upstream [panoramax/server/api](https://gitlab.com/panoramax/server/api) repository.
 
 The deployment runs:
-- **Panoramax API** (pre-built image from [Docker Hub](https://hub.docker.com/r/panoramax/api))
+- **Panoramax API** (pre-built image from [Docker Hub](https://hub.docker.com/r/panoramax/api), with OS security updates applied at build time)
 - **Keycloak 26** identity provider, pre-configured with the Panoramax realm
 - **PostGIS 16** database (shared by both the API and Keycloak)
 - **nginx** reverse proxy routing `/api`, `/oauth`, and `/` to the correct services
