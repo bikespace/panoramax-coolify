@@ -28,6 +28,10 @@ How to move an existing instance to a newer release of this repo. The general pr
 
 No new Panoramax release and no database steps. The API and website are now built in Coolify on top of the published images, with OS security updates applied (see [`changes_from_upstream.md`](./changes_from_upstream.md#network-exposure-and-supply-chain)), so the first deploy takes a little longer. Follow the [general procedure](#general-procedure). Keep `GEOVISIO_IMAGE_TAG=2.17.1`, and set `WEBSITE_IMAGE_TAG=3.6.2` if it is still on `latest`: a build can reuse a cached `latest` base image instead of pulling the current one. Nothing else needs to change in Coolify.
 
+**Keycloak 26.8.2 → 26.8.4.** These patch releases fix a number of Keycloak security issues, including a redirect URI allowlist bypass and several authentication and UMA authorization bypasses, and they update the base image's glibc and the bundled Guava. As before, `keycloak-import` applies any schema migrations on the first start. Keep the `JAVA_OPTS_APPEND` java4shell mitigation, which is still set in `docker-compose.yml`.
+
+**Backup container picks up Alpine package updates.** `backup/Dockerfile` now runs `apk upgrade` before installing its tools, which pulls in the fixed busybox. Backups and the restic repository are unaffected.
+
 
 ## 2.17.0 → 2.17.1
 
