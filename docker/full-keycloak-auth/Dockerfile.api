@@ -1,0 +1,13 @@
+ARG GEOVISIO_IMAGE_TAG=latest
+FROM panoramax/api:${GEOVISIO_IMAGE_TAG}
+# The upstream image is not rebuilt as often as its Debian base gets security
+# fixes, so pick up any pending package updates at build time.
+USER root
+RUN apt-get update && apt-get -y upgrade && rm -rf /var/lib/apt/lists/*
+USER geovisio
+# API 2.17.1 ships dnspython 2.9.1, which has High CVEs fixed in the 2.9.2
+# patch release. ">=" only ever raises the version, so this is a no-op once
+# upstream catches up — drop it then. The uv cache holds a second copy of the
+# old wheel that scanners also flag.
+RUN uv pip install --python /opt/geovisio/.venv/bin/python 'dnspython>=2.9.2' \
+    && rm -rf /home/geovisio/.cache/uv

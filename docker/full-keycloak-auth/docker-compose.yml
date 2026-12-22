@@ -17,8 +17,14 @@
 # for how they work and the restore caveat, and CONTRIBUTING.md for the naming
 # constraints that apply if you add or rename one.
 
+# Built on top of panoramax/api to pick up OS security updates; see
+# Dockerfile.api and changes_from_upstream.md.
 x-base-geovisio: &geovisio-default
-  image: panoramax/api:${GEOVISIO_IMAGE_TAG:-latest}
+  build:
+    context: .
+    dockerfile: Dockerfile.api
+    args:
+      GEOVISIO_IMAGE_TAG: ${GEOVISIO_IMAGE_TAG:-latest}
 
 # Shared by migrations, api and the workers. All three open the picture storage
 # at startup (migrations too: db-upgrade builds the full app), so all three need
@@ -274,7 +280,13 @@ services:
     restart: always
 
   website:
-    image: panoramax/website:${WEBSITE_IMAGE_TAG:-latest}
+    # Built on top of panoramax/website to pick up OS security updates; see
+    # Dockerfile.website.
+    build:
+      context: .
+      dockerfile: Dockerfile.website
+      args:
+        WEBSITE_IMAGE_TAG: ${WEBSITE_IMAGE_TAG:-latest}
     healthcheck:
       test: ["CMD-SHELL", "curl -sf http://localhost:3000 || exit 1"]
       interval: 10s
